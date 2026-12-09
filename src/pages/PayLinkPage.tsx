@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { useApp } from "../app-context";
@@ -18,6 +19,7 @@ export function PayLinkPage() {
   if (form.client) query.set("client", form.client);
   if (form.note) query.set("note", form.note);
   const path = `/pay?${query}`;
+  const native = Capacitor.isNativePlatform();
 
   return (
     <div className="space-y-4">
@@ -49,22 +51,26 @@ export function PayLinkPage() {
         maxLength={60}
       />
       <Field label="Milestone or note" value={form.note} onChange={set("note")} maxLength={120} />
-      {valid && (
+      {/* Inside the Android app the origin is local, so a copied link would not open anywhere. */}
+      {native && <p className="text-sm text-sub">Sharing links needs the web version.</p>}
+      {valid && !native && (
         <Card className="p-4">
           <p className="num text-xs break-all text-sub">{window.location.origin + path}</p>
         </Card>
       )}
-      <Button
-        disabled={!valid}
-        onClick={() =>
-          navigator.clipboard.writeText(window.location.origin + path).then(
-            () => toast("Link copied"),
-            () => toast("Copying is blocked in this browser"),
-          )
-        }
-      >
-        <Copy size={18} strokeWidth={1.75} /> Copy link
-      </Button>
+      {!native && (
+        <Button
+          disabled={!valid}
+          onClick={() =>
+            navigator.clipboard.writeText(window.location.origin + path).then(
+              () => toast("Link copied"),
+              () => toast("Copying is blocked in this browser"),
+            )
+          }
+        >
+          <Copy size={18} strokeWidth={1.75} /> Copy link
+        </Button>
+      )}
       <Button variant="secondary" disabled={!valid} onClick={() => navigate(path)}>
         <ExternalLink size={18} strokeWidth={1.75} /> Preview checkout
       </Button>

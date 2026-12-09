@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { Copy, Download, FlaskConical, Share2 } from "lucide-react";
 import { useApp } from "../app-context";
 import { CHAIN } from "../config/env";
@@ -75,9 +76,12 @@ export function Receipt({ order }: { order: Order }) {
         <Button variant="secondary" onClick={copy}>
           <Copy size={18} strokeWidth={1.75} /> Copy
         </Button>
-        <Button variant="secondary" onClick={download}>
-          <Download size={18} strokeWidth={1.75} /> Save
-        </Button>
+        {/* Android's web view cannot save blob downloads. */}
+        {!Capacitor.isNativePlatform() && (
+          <Button variant="secondary" onClick={download}>
+            <Download size={18} strokeWidth={1.75} /> Save
+          </Button>
+        )}
         {"share" in navigator && (
           <Button variant="secondary" onClick={share}>
             <Share2 size={18} strokeWidth={1.75} /> Share

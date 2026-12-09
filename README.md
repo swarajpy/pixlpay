@@ -8,6 +8,12 @@ configuration and it cannot move real funds. Moving money with stablecoins outsi
 channels can breach Indian foreign exchange law. Do not adapt this for real payments without legal
 advice and the required registrations.
 
+## Android test APK
+
+Every push to `main` builds a debug APK in GitHub Actions. Open **Actions**, pick the latest "Android test APK" run and download `pixlpay-test-apk` under **Artifacts** (you need to be signed in to GitHub). Unzip it and install the `.apk`.
+
+The APK runs the sandbox only, so no money moves. It is debug signed with a new key on each build, so uninstall the old one before installing a newer one.
+
 ## Run
 
 ```bash
